@@ -233,6 +233,9 @@ export class EditorStyleHelper {
   /** Container for a rendered Mermaid diagram */
   static readonly mermaidDiagram = "mermaid-diagram-wrapper";
 
+  /** Container for a rendered DBDraft diagram */
+  static readonly dbdraftDiagram = "dbdraft-diagram-wrapper";
+
   // Global
 
   /** Minimum padding around editor */

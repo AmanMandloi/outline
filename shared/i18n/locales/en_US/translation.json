@@ -2138,6 +2138,7 @@
   "in {{ collectionName }}": "in {{ collectionName }}",
   "Loading": "Loading",
   "Error loading data": "Error loading data",
+  "DBDraft diagram": "DBDraft diagram",
   "Uploading {{ name }}": "Uploading {{ name }}",
   "Show {{ count }} completed": "Show {{ count }} completed",
   "Show {{ count }} completed_plural": "Show {{ count }} completed",

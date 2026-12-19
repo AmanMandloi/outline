@@ -68,6 +68,7 @@ export const codeLanguages: Record<string, CodeLanguage> = {
     label: "Dart",
     loader: () => import("refractor/dart").then((m) => m.default),
   },
+  dbdraft: { lang: "", label: "DBDraft" },
   diff: {
     lang: "diff",
     label: "Diff",

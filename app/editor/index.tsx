@@ -61,6 +61,7 @@ import type {
   UserPreferences,
 } from "@shared/types";
 import { HeadingPrefixStyle } from "@shared/types";
+import { pluginKey as dbdraftPluginKey } from "@shared/editor/extensions/DBDraft";
 import { headingPrefixPluginKey } from "@shared/editor/extensions/HeadingPrefix";
 import { ProsemirrorHelper } from "@shared/utils/ProsemirrorHelper";
 import EventEmitter from "@shared/utils/events";
@@ -336,7 +337,7 @@ export class Editor extends React.PureComponent<
     }
   }
 
-  public componentDidUpdate(prevProps: Props) {
+  public componentDidUpdate(prevProps: Props & { theme: DefaultTheme }) {
     // Allow changes to the 'value' prop to update the editor from outside
     if (this.props.value && prevProps.value !== this.props.value) {
       const newState = this.createState(this.props.value);
@@ -381,6 +382,11 @@ export class Editor extends React.PureComponent<
           this.props.headingPrefix ?? HeadingPrefixStyle.None
         )
       );
+    }
+
+    // DBDraft previews are framed pages, so they are told when the theme changes
+    if (this.props.theme.isDark !== prevProps.theme.isDark) {
+      this.view.dispatch(this.view.state.tr.setMeta(dbdraftPluginKey, true));
     }
 
     // Focus at the end of the document if switching from readOnly and autoFocus

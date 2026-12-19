@@ -2116,6 +2116,58 @@ mark {
     }
 }
 
+.${EditorStyleHelper.codeBlock}[data-language=dbdraft] {
+  ${
+    !props.staticHTML &&
+    css`
+      pre {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        margin-bottom: 0;
+      }
+
+      & + .${EditorStyleHelper.dbdraftDiagram} {
+        margin-top: 0;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+      }
+    `
+  }
+}
+
+.ProseMirror[contenteditable="false"] .${EditorStyleHelper.codeBlock}[data-language=dbdraft] {
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+
+  & + .${EditorStyleHelper.dbdraftDiagram} {
+    margin-top: 0.75em;
+    border-radius: ${EditorStyleHelper.blockRadius};
+  }
+}
+
+.ProseMirror.exported {
+    .${EditorStyleHelper.codeBlock}[data-language=dbdraft] {
+        height: auto;
+        overflow: visible;
+    }
+
+    .${EditorStyleHelper.dbdraftDiagram} {
+        display: none;
+    }
+}
+
+@media print {
+  .ProseMirror .${EditorStyleHelper.codeBlock}[data-language=dbdraft] {
+    height: auto;
+    overflow: visible;
+  }
+
+  .${EditorStyleHelper.dbdraftDiagram} {
+    display: none;
+  }
+}
+
 .ProseMirror.exported {
     .${EditorStyleHelper.codeBlock}[data-language=mermaid],
     .${EditorStyleHelper.codeBlock}[data-language=mermaidjs] {
@@ -2254,6 +2306,40 @@ mark {
 
   &:hover {
     background: ${props.theme.backgroundSecondary};
+  }
+}
+
+.${EditorStyleHelper.dbdraftDiagram} {
+  position: relative;
+  height: 420px;
+  min-height: 160px;
+  max-height: 1200px;
+  margin: 0.75em 0;
+  overflow: hidden;
+  resize: vertical;
+  border: 1px solid ${props.theme.divider};
+  border-radius: ${EditorStyleHelper.blockRadius};
+  background: ${props.theme.codeBackground};
+  user-select: none;
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  &.empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    min-height: 1.6em;
+    padding: 8px;
+    resize: none;
+    font-family: ${props.theme.fontFamilyMono};
+    font-size: 14px;
+    color: ${props.theme.placeholder};
   }
 }
 

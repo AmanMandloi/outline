@@ -277,6 +277,14 @@ export default function blockMenuItems(
       attrs: { language: "mermaid" },
     },
     {
+      name: "code_block",
+      title: "DBDraft diagram",
+      icon: <Img src="/images/dbdraft.png" alt="DBDraft diagram" />,
+      keywords:
+        "dbdraft dbml erd database schema docml searchml dwml archml architecture",
+      attrs: { language: "dbdraft" },
+    },
+    {
       name: "editDiagram",
       title: "Diagrams.net diagram",
       icon: <Img src="/images/diagrams.png" alt="Diagrams.net diagram" />,

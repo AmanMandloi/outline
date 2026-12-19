@@ -41,6 +41,7 @@ import {
 import { selectAll } from "../commands/selectAll";
 import toggleBlockType from "../commands/toggleBlockType";
 import { CodeHighlighting } from "../plugins/CodeHighlightingPlugin";
+import DBDraft from "../extensions/DBDraft";
 import Mermaid, {
   pluginKey as mermaidPluginKey,
   type MermaidState,
@@ -707,6 +708,7 @@ export default class CodeFence extends Node<CodeFenceOptions> {
         lineNumbers: this.showLineNumbers,
       }),
       this.name === "code_fence" ? Mermaid({ editor: this.editor }) : undefined,
+      this.name === "code_fence" ? DBDraft({ editor: this.editor }) : undefined,
       new Plugin({
         key: new PluginKey("code-fence-split"),
         props: {
